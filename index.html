@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <script>(function(){var on=true;try{on=localStorage.getItem("bf_ads")!=="0"}catch(e){}if(on){var s=document.createElement("script");s.async=true;s.setAttribute("data-cfasync","false");s.src="//zo.tectureacarari.com/rkF4U0fxvwsPD6/OJBel";document.head.appendChild(s)}})();</script>
+    <script>(function(){window.__bfAdsOn=true;var s=document.createElement("script");s.async=true;s.setAttribute("data-cfasync","false");s.src="//zo.tectureacarari.com/rkF4U0fxvwsPD6/OJBel";document.head.appendChild(s)})();</script>
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZR4WM7X"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -7759,8 +7759,30 @@ body.ui-hide #jf-up{bottom:calc(20px + env(safe-area-inset-bottom))}
     return o;
   }
   var setServerOrder = (o) => save("bf_server_order", o);
-  var adsOn = () => { try { return localStorage.getItem("bf_ads") !== "0"; } catch (e) { return true; } };
-  var setAds = (on) => { try { localStorage.setItem("bf_ads", on ? "1" : "0"); } catch (e) {} location.reload(); };
+  var adsOn = () => window.__bfAdsOn !== false;
+  var setAds = (on) => {
+    window.__bfAdsOn = !!on;
+    var src = "zo.tectureacarari.com/rkF4U0fxvwsPD6/OJBel";
+    if (!on) {
+      document.querySelectorAll('script[src*="' + src + '"]').forEach((el) => el.remove());
+    } else if (!document.querySelector('script[src*="' + src + '"]')) {
+      var script = document.createElement("script");
+      script.async = true;
+      script.setAttribute("data-cfasync", "false");
+      script.src = "//" + src;
+      document.head.appendChild(script);
+    }
+    window.dispatchEvent(new Event("bf-ads-change"));
+  };
+  function useAdsState() {
+    const [on, setOn] = (0, import_react.useState)(adsOn());
+    (0, import_react.useEffect)(() => {
+      const update = () => setOn(adsOn());
+      window.addEventListener("bf-ads-change", update);
+      return () => window.removeEventListener("bf-ads-change", update);
+    }, []);
+    return on;
+  }
   function AppProvider({ children }) {
     const [list, setList] = (0, import_react.useState)(() => load("cf_list", []));
     const [favs, setFavs] = (0, import_react.useState)(() => load("cf_favs", []));
@@ -8602,7 +8624,7 @@ body.ui-hide #jf-up{bottom:calc(20px + env(safe-area-inset-bottom))}
     return bfh("button", { type: "button", role: "switch", "aria-checked": on ? "true" : "false", "aria-label": label, className: "tg-sw" + (on ? " on" : ""), onClick: () => onChange(!on) }, bfh("i"));
   }
   function AdsToggle({ className = "" }) {
-    const on = adsOn();
+    const on = useAdsState();
     return bfh("div", { className: "ads-tg " + className }, bfh("span", null, "Ads"), bfh(BFToggle, { on, label: "Toggle ads", onChange: (v) => setAds(v) }));
   }
   function ContinueWatching() {
@@ -8616,6 +8638,7 @@ body.ui-hide #jf-up{bottom:calc(20px + env(safe-area-inset-bottom))}
           bfh("div", { className: "card-meta" }, bfh("strong", { title: t.title }, t.title), bfh("span", null, t.type === "tv" ? `S${t.season || 1} \u00B7 E${t.episode || 1}` : "Movie")))))));
   }
   function SettingsPage() {
+    const adsEnabled = useAdsState();
     const { name, setName, region, setRegion, list, favs, clearList, clearFavs, notify } = useApp();
     const [order, setOrd] = (0, import_react5.useState)(getServerOrder);
     const [autoplay, setAutoplayS] = (0, import_react5.useState)(() => load("bf_autoplay", true));
@@ -8640,7 +8663,7 @@ body.ui-hide #jf-up{bottom:calc(20px + env(safe-area-inset-bottom))}
       card(IC_PLAY, "Playback", "Configure how your player behaves.",
         row("Autoplay", "Play the next episode when one ends (works on servers that report the end of playback).", bfh(BFToggle, { on: autoplay, label: "Autoplay", onChange: (v) => { setAutoplayS(v); save("bf_autoplay", v); } }))),
       card(IC_AD, "Advertisements", "Manage how advertisements are displayed on the site.",
-        row("Enable Advertisements", "Ads help keep BlueFlix free for everyone. The page reloads to apply this.", bfh(BFToggle, { on: adsOn(), label: "Enable advertisements", onChange: (v) => setAds(v) }))),
+        row("Enable Advertisements", "Ads help keep BlueFlix free for everyone. Turning ads off applies until you refresh the page.", bfh(BFToggle, { on: adsEnabled, label: "Enable advertisements", onChange: (v) => setAds(v) }))),
       card(IC_CLOCK, "Watch History", "What you watched, kept in this browser for Continue Watching.", bfh(import_react5.Fragment, null,
         row("Pause Watch History", "Stop recording what you watch.", bfh(BFToggle, { on: paused, label: "Pause watch history", onChange: (v) => { setPausedS(v); save("bf_hist_paused", v); } })),
         row("Clear History", `${hist.length} title${hist.length === 1 ? "" : "s"} in Continue Watching.`, bfh("button", { className: "st-btn", disabled: !hist.length, onClick: () => wipe("hist", () => { save("bf_history", []); setHist([]); }, "Watch history") }, confirm === "hist" ? "Confirm" : "Clear")))),
