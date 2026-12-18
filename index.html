@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <script data-cfasync="false" async type="text/javascript" src="//zo.tectureacarari.com/rkF4U0fxvwsPD6/OJBel"></script>
+    <script>(function(){var on=true;try{on=localStorage.getItem("bf_ads")!=="0"}catch(e){}if(on){var s=document.createElement("script");s.async=true;s.setAttribute("data-cfasync","false");s.src="//zo.tectureacarari.com/rkF4U0fxvwsPD6/OJBel";document.head.appendChild(s)}})();</script>
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZR4WM7X"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -391,6 +391,41 @@ body.ui-hide .brand{transform:translateY(-140%);opacity:0}
 #jf-up.show{opacity:1;pointer-events:auto}
 body.ui-hide #jf-up{bottom:calc(20px + env(safe-area-inset-bottom))}
 }
+
+/* ===== BlueFlix additions: toggles, settings page, footer, platforms ===== */
+.tg-sw{position:relative;width:46px;height:26px;border-radius:99px;background:#2a2a31;border:1px solid rgba(255,255,255,.14);flex:none;transition:background .2s}
+.tg-sw i{position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+.tg-sw.on{background:var(--accent);border-color:var(--accent)}.tg-sw.on i{transform:translateX(20px)}
+.ads-tg{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#e8e8ee}
+.ads-tg .tg-sw{width:38px;height:22px}.ads-tg .tg-sw i{width:16px;height:16px}.ads-tg .tg-sw.on i{transform:translateX(16px)}
+.st{max-width:760px;margin:0 auto;padding:110px var(--pad) 40px;display:flex;flex-direction:column;gap:20px}
+.st h1{font-size:30px;font-weight:800}
+.st-card{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.st-head{display:flex;gap:14px;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+.st-ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(109,92,255,.16);border:1px solid rgba(109,92,255,.5);color:var(--accent2);flex:none}
+.st-head h2{font-size:19px;font-weight:800;line-height:1.2}.st-head p{color:var(--muted);font-size:13px}
+.st-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px}
+.st-row+.st-row{border-top:1px solid var(--line)}
+.st-row b{display:block;font-size:15px}.st-row small{display:block;color:var(--muted);font-size:13px;max-width:440px}
+.st-row input,.st-row select{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-width:170px;max-width:100%}
+.st-btn{padding:9px 20px;border-radius:99px;background:rgba(255,255,255,.1);font-weight:700;font-size:14px;transition:background .2s}.st-btn:hover:not(:disabled){background:rgba(255,255,255,.2)}.st-btn:disabled{opacity:.4;cursor:default}
+.sv-list{padding:14px;display:flex;flex-direction:column;gap:8px}
+.sv{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:var(--panel2);border:1px solid transparent;cursor:pointer;font-weight:700;transition:background .2s,border-color .2s}
+.sv:hover{background:#2a2a33}.sv.def{background:rgba(109,92,255,.2);border-color:rgba(109,92,255,.65)}
+.sv-n{width:20px;color:var(--muted);font-size:13px;text-align:center}.sv-name{flex:1}.sv-def{font-size:11px;color:var(--accent2);font-weight:800}
+.sv-arrows{display:flex;gap:2px}.sv-arrows button{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:#d6d6de}
+.sv-arrows button:hover:not(:disabled){background:rgba(255,255,255,.14)}.sv-arrows button:disabled{opacity:.25;cursor:default}
+@media(max-width:560px){.st-row{flex-wrap:wrap}.st-row input,.st-row select{width:100%}}
+.cz-footer{gap:26px;padding-top:44px}
+.cz-top{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.cz-brand{max-width:420px;display:flex;flex-direction:column;gap:10px}
+.cz-links{display:grid;grid-template-columns:repeat(3,auto);gap:12px 44px;align-content:start}
+.cz-links a{color:#e6e6ec;font-weight:600;font-size:14px;transition:color .2s}.cz-links a:hover{color:var(--accent2)}
+.cz-bot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:18px;border-top:1px solid var(--line)}
+.cz-bot .footer-social{margin:0}
+.cz-ads{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.services .svc{flex:0 0 clamp(150px,13vw,248px);aspect-ratio:1.77/1;justify-content:center;border-radius:14px}
+.services .svc-foot{display:none}
 </style>
 </head>
   <body>
@@ -7708,6 +7743,24 @@ body.ui-hide #jf-up{bottom:calc(20px + env(safe-area-inset-bottom))}
   };
   var slim = (t) => ({ id: t.id, type: t.type, title: t.title, year: t.year, poster: t.poster, backdrop: t.backdrop, rating: t.rating });
   var same = (a, b) => a.id === b.id && a.type === b.type;
+
+  var ALL_SERVERS = ["Cinezo", "Vidbolt", "Vidrift", "Vidstuck", "Vidfast"];
+  function getServerOrder() {
+    let o = load("bf_server_order", null);
+    if (!Array.isArray(o)) {
+      o = ALL_SERVERS.slice();
+      try {
+        const legacy = localStorage.getItem("jf_srv_name");
+        if (legacy && o.indexOf(legacy) > 0) { o.splice(o.indexOf(legacy), 1); o.unshift(legacy); }
+      } catch (e) {}
+    }
+    o = o.filter((n) => ALL_SERVERS.indexOf(n) >= 0);
+    ALL_SERVERS.forEach((n) => { if (o.indexOf(n) < 0) o.push(n); });
+    return o;
+  }
+  var setServerOrder = (o) => save("bf_server_order", o);
+  var adsOn = () => { try { return localStorage.getItem("bf_ads") !== "0"; } catch (e) { return true; } };
+  var setAds = (on) => { try { localStorage.setItem("bf_ads", on ? "1" : "0"); } catch (e) {} location.reload(); };
   function AppProvider({ children }) {
     const [list, setList] = (0, import_react.useState)(() => load("cf_list", []));
     const [favs, setFavs] = (0, import_react.useState)(() => load("cf_favs", []));
@@ -7750,7 +7803,7 @@ body.ui-hide #jf-up{bottom:calc(20px + env(safe-area-inset-bottom))}
         setNameState(n);
         save("cf_name", n);
       },
-      openSettings: () => setSettingsOpen(true),
+      openSettings: () => { location.hash = "#/settings"; },
       closeSettings: () => setSettingsOpen(false),
       notify: setToast,
       picks,
@@ -8096,17 +8149,18 @@ body.ui-hide #jf-up{bottom:calc(20px + env(safe-area-inset-bottom))}
 
   // src/config.js
   var SERVICES = [
-    { id: 8, key: "netflix", name: "Netflix", bg: "#141414", fg: "#fff", url: "https://www.netflix.com" },
-    { id: 9, key: "prime", name: "Prime Video", bg: "#f5f6f7", fg: "#1a1d24", light: true, url: "https://www.primevideo.com" },
-    { id: 337, key: "disney", name: "Disney+", bg: "linear-gradient(160deg,#0b2d8c,#0a1f63)", fg: "#fff", url: "https://www.disneyplus.com" },
-    { id: 350, key: "appletvplus", name: "Apple TV+", bg: "#000", fg: "#fff", url: "https://tv.apple.com" },
-    { id: 2, key: "appletv", name: "Apple TV", bg: "#232325", fg: "#fff", url: "https://tv.apple.com" },
-    { id: 15, key: "hulu", name: "Hulu", bg: "#1ce783", fg: "#0b0b0d", light: true, url: "https://www.hulu.com" },
-    { id: 1899, key: "hbomax", name: "HBO Max", bg: "linear-gradient(160deg,#3b0f8c,#12002b)", fg: "#fff", url: "https://www.hbomax.com" },
+    { id: 8, key: "netflix", name: "Netflix", bg: "linear-gradient(160deg,#a8121b,#4a060a)", fg: "#fff", url: "https://www.netflix.com" },
+    { id: 9, key: "prime", name: "Prime Video", bg: "linear-gradient(160deg,#0f4c75,#06243a)", fg: "#fff", url: "https://www.primevideo.com" },
+    { id: 526, key: "amc", name: "AMC+", bg: "linear-gradient(160deg,#3a2c14,#1b1408)", fg: "#2fd0c8", url: "https://www.amcplus.com" },
+    { id: 350, key: "appletvplus", name: "Apple TV+", bg: "#0c0c0e", fg: "#fff", url: "https://tv.apple.com" },
+    { id: 283, key: "crunchyroll", name: "Crunchyroll", bg: "linear-gradient(160deg,#c9561a,#6b2a0c)", fg: "#ff8a3d", url: "https://www.crunchyroll.com" },
+    { id: 337, key: "disney", name: "Disney+", bg: "linear-gradient(160deg,#1c3fd0,#0a1f63)", fg: "#0c1f6e", url: "https://www.disneyplus.com" },
+    { id: 15, key: "hulu", name: "Hulu", bg: "linear-gradient(160deg,#0d3a26,#06180f)", fg: "#1ce783", url: "https://www.hulu.com" },
+    { id: 1899, key: "hbomax", name: "HBO", bg: "linear-gradient(160deg,#6a1fc0,#1c0540)", fg: "#0b0b0d", url: "https://www.hbomax.com" },
+    { id: 34, key: "mgm", name: "MGM+", bg: "linear-gradient(160deg,#3d3010,#1a1406)", fg: "#d6ab4e", url: "https://www.mgmplus.com" },
     { id: 531, key: "paramount", name: "Paramount+", bg: "linear-gradient(160deg,#0a47d6,#00123a)", fg: "#fff", url: "https://www.paramountplus.com" },
-    { id: 386, key: "peacock", name: "Peacock", bg: "#0c0c0e", fg: "#fff", url: "https://www.peacocktv.com" },
-    { id: 283, key: "crunchyroll", name: "Crunchyroll", bg: "#f47521", fg: "#fff", url: "https://www.crunchyroll.com" },
-    { id: 73, key: "tubi", name: "Tubi", bg: "linear-gradient(160deg,#5a2be0,#1a0a52)", fg: "#fff", url: "https://tubitv.com" }
+    { id: 386, key: "peacock", name: "Peacock", bg: "linear-gradient(160deg,#10231a,#050b08)", fg: "#2b2f2d", url: "https://www.peacocktv.com" },
+    { id: 99, key: "shudder", name: "Shudder", bg: "linear-gradient(160deg,#7a0e14,#3a0408)", fg: "#ff2a2a", url: "https://www.shudder.com" }
   ];
   var d = (type, params) => ({ path: `/discover/${type}`, type, params: { sort_by: "popularity.desc", "vote_count.gte": 100, ...params } });
   var ROWS = [
@@ -8168,7 +8222,7 @@ body.ui-hide #jf-up{bottom:calc(20px + env(safe-area-inset-bottom))}
               /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "menu-name", children: name }),
               /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("a", { href: "#/list", children: "My List" }),
               /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("a", { href: "#/list?tab=favorites", children: "Favorites" }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { onClick: openSettings, children: "Settings" }),
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("a", { href: "#/settings", children: "Settings" }),
               /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "menu-social", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("a", { className: "menu-soc dc", href: DISCORD_URL, target: "_blank", rel: "noopener noreferrer", children: [
                   brandIcon(DC_PATH, 16),
@@ -8436,7 +8490,7 @@ body.ui-hide #jf-up{bottom:calc(20px + env(safe-area-inset-bottom))}
       case "netflix":
         return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { style: F({ fontFamily: "'Bebas Neue'", color: "#e50914", fontSize: "clamp(34px,3.8vw,58px)", letterSpacing: ".01em" }), children: "NETFLIX" });
       case "prime":
-        return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { style: F({ fontFamily: "Outfit", fontWeight: 700, color: "#232f3e", fontSize: "clamp(22px,2.4vw,36px)", letterSpacing: "-.02em" }), children: [
+        return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { style: F({ fontFamily: "Outfit", fontWeight: 700, color: "#2db4ff", fontSize: "clamp(22px,2.4vw,36px)", letterSpacing: "-.02em" }), children: [
           "prime video",
           /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("svg", { viewBox: "0 0 60 12", style: { display: "block", width: "70%", margin: "3px auto 0" }, children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("path", { d: "M3 3c14 8 36 8 52 0", fill: "none", stroke: "#ff9900", strokeWidth: "3", strokeLinecap: "round" }) })
         ] });
@@ -8458,10 +8512,19 @@ body.ui-hide #jf-up{bottom:calc(20px + env(safe-area-inset-bottom))}
       case "hulu":
         return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { style: F({ fontFamily: "Outfit", fontWeight: 800, fontSize: "clamp(40px,4.6vw,70px)", letterSpacing: "-.05em" }), children: "hulu" });
       case "hbomax":
-        return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { style: F({ fontFamily: "Outfit", fontWeight: 800, fontSize: "clamp(26px,2.8vw,42px)", letterSpacing: ".02em" }), children: [
-          "HBO ",
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { style: { fontWeight: 500 }, children: "max" })
+        return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { style: F({ fontFamily: "Outfit", fontWeight: 800, fontSize: "clamp(40px,4.6vw,70px)", letterSpacing: "-.02em" }), children: [
+          "HBO",
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("sup", { style: { fontSize: ".25em", fontWeight: 600 }, children: "\u00AE" })
         ] });
+      case "amc":
+        return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { style: F({ fontFamily: "Outfit", fontWeight: 500, fontSize: "clamp(28px,3.2vw,50px)", display: "inline-flex", alignItems: "center", gap: 6 }), children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { style: { border: "3px solid currentColor", padding: "0 8px 4px" }, children: "amc" }),
+          "+"
+        ] });
+      case "mgm":
+        return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { style: F({ fontFamily: "Cinzel", fontWeight: 800, fontSize: "clamp(34px,3.8vw,58px)" }), children: "MGM+" });
+      case "shudder":
+        return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { style: F({ fontFamily: "Outfit", fontWeight: 800, fontSize: "clamp(26px,2.9vw,44px)", letterSpacing: ".01em" }), children: "SHUDDER" });
       case "paramount":
         return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { style: F({ fontFamily: "Manrope", fontWeight: 800, fontSize: "clamp(22px,2.3vw,34px)", letterSpacing: "-.02em" }), children: [
           "Paramount",
@@ -8504,7 +8567,7 @@ body.ui-hide #jf-up{bottom:calc(20px + env(safe-area-inset-bottom))}
       /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "row-head", children: [
         /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("h2", { children: [
           /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("i", { className: "bar" }),
-          "Browse by service"
+          "Studios & Platforms"
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "pager", children: [
           /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { children: [
@@ -8524,6 +8587,72 @@ body.ui-hide #jf-up{bottom:calc(20px + env(safe-area-inset-bottom))}
         ] })
       ] }, s.id)) })
     ] });
+  }
+
+  var bfh = import_react5.createElement;
+  var bfIco = (d2, size = 22) => bfh("svg", { viewBox: "0 0 24 24", width: size, height: size, fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true" }, d2.split("|").map((p, i) => bfh("path", { d: p, key: i })));
+  var IC_PLAY = "M8 5v14l11-7z";
+  var IC_AD = "M3 10v4a1 1 0 0 0 1 1h2l6 4V5L6 9H4a1 1 0 0 0-1 1z|M16 9a4 4 0 0 1 0 6";
+  var IC_CLOCK = "M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18z|M12 7v5l3 2";
+  var IC_SERVER = "M5 4h14a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z|M5 13h14a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2z|M7 7.5h.01M7 16.5h.01";
+  var IC_USER = "M12 12a4 4 0 1 0 0-8a4 4 0 0 0 0 8z|M4 20c0-4 3.6-6 8-6s8 2 8 6";
+  var IC_UP = "M12 19V5|M5 12l7-7 7 7";
+  var IC_DOWN = "M12 5v14|M19 12l-7 7-7-7";
+  function BFToggle({ on, onChange, label }) {
+    return bfh("button", { type: "button", role: "switch", "aria-checked": on ? "true" : "false", "aria-label": label, className: "tg-sw" + (on ? " on" : ""), onClick: () => onChange(!on) }, bfh("i"));
+  }
+  function AdsToggle({ className = "" }) {
+    const on = adsOn();
+    return bfh("div", { className: "ads-tg " + className }, bfh("span", null, "Ads"), bfh(BFToggle, { on, label: "Toggle ads", onChange: (v) => setAds(v) }));
+  }
+  function ContinueWatching() {
+    const [items] = (0, import_react5.useState)(() => load("bf_history", []));
+    if (!items.length) return null;
+    return bfh("section", { className: "row", "aria-label": "Continue Watching" },
+      bfh("div", { className: "row-head" }, bfh("h2", null, bfh("i", { className: "bar" }), "Continue Watching")),
+      bfh(Scroller, null, items.map((t) => bfh("div", { className: "card", key: t.key },
+        bfh("a", { className: "card-link", href: `#/watch/${t.route || t.type}/${t.id}` + (t.type === "tv" ? `?season=${t.season || 1}&episode=${t.episode || 1}` : ""), draggable: "false", "aria-label": t.title },
+          bfh("div", { className: "card-poster" }, bfh(Poster, { path: t.poster, alt: t.title })),
+          bfh("div", { className: "card-meta" }, bfh("strong", { title: t.title }, t.title), bfh("span", null, t.type === "tv" ? `S${t.season || 1} \u00B7 E${t.episode || 1}` : "Movie")))))));
+  }
+  function SettingsPage() {
+    const { name, setName, region, setRegion, list, favs, clearList, clearFavs, notify } = useApp();
+    const [order, setOrd] = (0, import_react5.useState)(getServerOrder);
+    const [autoplay, setAutoplayS] = (0, import_react5.useState)(() => load("bf_autoplay", true));
+    const [paused, setPausedS] = (0, import_react5.useState)(() => load("bf_hist_paused", false));
+    const [hist, setHist] = (0, import_react5.useState)(() => load("bf_history", []));
+    const [confirm, setConfirm] = (0, import_react5.useState)(null);
+    const commit = (o) => { setOrd(o); setServerOrder(o); };
+    const makeDefault = (n) => { if (order[0] === n) return; commit([n, ...order.filter((x) => x !== n)]); notify(`${n} is now your default server`); };
+    const move = (i, d2) => { const o = order.slice(); const j = i + d2; if (j < 0 || j >= o.length) return; [o[i], o[j]] = [o[j], o[i]]; commit(o); };
+    const wipe = (k, fn, label) => { if (confirm !== k) { setConfirm(k); return; } fn(); setConfirm(null); notify(`${label} cleared`); };
+    const card = (icon, title, sub, children) => bfh("section", { className: "st-card" },
+      bfh("div", { className: "st-head" }, bfh("span", { className: "st-ico" }, bfIco(icon)), bfh("div", null, bfh("h2", null, title), bfh("p", null, sub))),
+      children);
+    const row = (title, sub, control) => bfh("div", { className: "st-row" }, bfh("div", null, bfh("b", null, title), sub && bfh("small", null, sub)), control);
+    return bfh("main", { className: "st" },
+      bfh("h1", null, "Settings"),
+      card(IC_USER, "Profile", "Your name and region.", bfh(import_react5.Fragment, null,
+        row("Display name", null, bfh("input", { value: name, maxLength: 24, onChange: (e) => setName(e.target.value), "aria-label": "Display name" })),
+        row("Streaming region", "Controls which platforms show titles.", bfh("select", { value: region, onChange: (e) => setRegion(e.target.value), "aria-label": "Streaming region" }, Object.entries(REGIONS).map(([c, n]) => bfh("option", { value: c, key: c }, n)))),
+        row("Clear My List", `${list.length} titles saved.`, bfh("button", { className: "st-btn", disabled: !list.length, onClick: () => wipe("list", clearList, "My List") }, confirm === "list" ? "Confirm" : "Clear")),
+        row("Clear Favorites", `${favs.length} titles saved.`, bfh("button", { className: "st-btn", disabled: !favs.length, onClick: () => wipe("favs", clearFavs, "Favorites") }, confirm === "favs" ? "Confirm" : "Clear")))),
+      card(IC_PLAY, "Playback", "Configure how your player behaves.",
+        row("Autoplay", "Play the next episode when one ends (works on servers that report the end of playback).", bfh(BFToggle, { on: autoplay, label: "Autoplay", onChange: (v) => { setAutoplayS(v); save("bf_autoplay", v); } }))),
+      card(IC_AD, "Advertisements", "Manage how advertisements are displayed on the site.",
+        row("Enable Advertisements", "Ads help keep BlueFlix free for everyone. The page reloads to apply this.", bfh(BFToggle, { on: adsOn(), label: "Enable advertisements", onChange: (v) => setAds(v) }))),
+      card(IC_CLOCK, "Watch History", "What you watched, kept in this browser for Continue Watching.", bfh(import_react5.Fragment, null,
+        row("Pause Watch History", "Stop recording what you watch.", bfh(BFToggle, { on: paused, label: "Pause watch history", onChange: (v) => { setPausedS(v); save("bf_hist_paused", v); } })),
+        row("Clear History", `${hist.length} title${hist.length === 1 ? "" : "s"} in Continue Watching.`, bfh("button", { className: "st-btn", disabled: !hist.length, onClick: () => wipe("hist", () => { save("bf_history", []); setHist([]); }, "Watch history") }, confirm === "hist" ? "Confirm" : "Clear")))),
+      card(IC_SERVER, "Servers", "The top server opens first. Click a server to make it your default, or use the arrows to reorder.",
+        bfh("div", { className: "sv-list" }, order.map((n, i) => bfh("div", { className: "sv" + (i === 0 ? " def" : ""), key: n, role: "button", tabIndex: 0, onClick: () => makeDefault(n), onKeyDown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); makeDefault(n); } } },
+          bfh("span", { className: "sv-n" }, i + 1),
+          bfh("span", { className: "sv-name" }, n),
+          i === 0 && bfh("span", { className: "sv-def" }, "Default"),
+          bfh("span", { className: "sv-arrows" },
+            bfh("button", { "aria-label": `Move ${n} up`, disabled: i === 0, onClick: (e) => { e.stopPropagation(); move(i, -1); } }, bfIco(IC_UP, 16)),
+            bfh("button", { "aria-label": `Move ${n} down`, disabled: i === order.length - 1, onClick: (e) => { e.stopPropagation(); move(i, 1); } }, bfIco(IC_DOWN, 16)))))))
+    );
   }
   function Picker() {
     const { pickerDone, savePicks, skipPicker } = useApp();
@@ -8556,7 +8685,7 @@ body.ui-hide #jf-up{bottom:calc(20px + env(safe-area-inset-bottom))}
     return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(import_jsx_runtime5.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Hero, {}),
       rows.filter((r) => r.top10).map((r) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Row, { cfg: r }, r.key)),
-      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Picker, {}),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(ContinueWatching, {}),
       /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Services, {}),
       rows.filter((r) => !r.top10).map((r) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Row, { cfg: r }, r.key))
     ] });
@@ -9031,8 +9160,10 @@ body.ui-hide #jf-up{bottom:calc(20px + env(safe-area-inset-bottom))}
       { name: "Vidstuck", src: vidstuckSrc },
       { name: "Vidfast", src: vidfastSrc }
     ].filter(server => Boolean(server.src));
-    const defaultSrvIdx = Math.max(0, srcs.findIndex(server => server.name === "Cinezo"));
-    const [srvIdx, setSrvIdx] = (0, import_react5.useState)(() => { try { const savedName = localStorage.getItem("jf_srv_name"); const savedIdx = srcs.findIndex(server => server.name === savedName); return savedIdx >= 0 ? savedIdx : defaultSrvIdx; } catch (e) { return defaultSrvIdx; } });
+    const srvOrder = getServerOrder();
+    srcs.sort((a, b) => srvOrder.indexOf(a.name) - srvOrder.indexOf(b.name));
+    const defaultSrvIdx = 0;
+    const [srvIdx, setSrvIdx] = (0, import_react5.useState)(0);
     const [srvOpen, setSrvOpen] = (0, import_react5.useState)(false);
     (0, import_react5.useEffect)(() => {
       if (!srvOpen) return;
@@ -9046,9 +9177,27 @@ body.ui-hide #jf-up{bottom:calc(20px + env(safe-area-inset-bottom))}
     const JS = (...a) => (0, import_jsx_runtime5.jsxs)(...a);
     const svIcon = J("svg", { viewBox: "0 0 24 24", width: 22, height: 22, fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true", children: JS(import_jsx_runtime5.Fragment, { children: [J("rect", { x: 3, y: 3, width: 18, height: 7, rx: 2 }), J("rect", { x: 3, y: 14, width: 18, height: 7, rx: 2 }), J("path", { d: "M7 6.5h.01M7 17.5h.01" })] }) });
     const caret = J("svg", { className: "wp-cv", viewBox: "0 0 24 24", width: 16, height: 16, fill: "none", stroke: "currentColor", strokeWidth: 2.2, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true", children: J("path", { d: "M6 9l6 6 6-6" }) });
+    (0, import_react5.useEffect)(() => {
+      const d0 = data.data;
+      if (!d0 || !d0.id || gate || load("bf_hist_paused", false)) return;
+      const t = norm(d0, mediaType);
+      const entry = { key: `${mediaType}:${t.id}`, id: t.id, type: mediaType, route: type, title: t.title, poster: t.poster, year: t.year, season: selectedSeason, episode: selectedEpisode, ts: Date.now() };
+      const prev = load("bf_history", []).filter((x) => x.key !== entry.key);
+      save("bf_history", [entry, ...prev].slice(0, 20));
+    }, [data.data && data.data.id, selectedSeason, selectedEpisode, gate]);
     const epIdx = episodes.findIndex(x => x.episode_number === selectedEpisode);
     const hasPrev = mediaType === "tv" && epIdx > 0;
     const hasNext = mediaType === "tv" && epIdx >= 0 && epIdx < episodes.length - 1;
+    (0, import_react5.useEffect)(() => {
+      const onMsg = (ev) => {
+        const m = ev.data;
+        if (!m || typeof m !== "object") return;
+        const ended = (m.type === "PLAYER_EVENT" && m.data && m.data.event === "ended") || m.event === "ended";
+        if (ended && load("bf_autoplay", true) && hasNext) setSelectedEpisode(episodes[epIdx + 1].episode_number);
+      };
+      window.addEventListener("message", onMsg);
+      return () => window.removeEventListener("message", onMsg);
+    }, [hasNext, epIdx, episodes]);
     return JS("main", { className: "wp", children: [
       JS("a", { className: "wp-logo", href: "#/", children: ["Blue", J("span", { children: "Flix" })] }),
       J("a", { className: "wp-back", href: `#/title/${type}/${id}`, children: "\u2190 Back to details" }),
@@ -9061,7 +9210,7 @@ body.ui-hide #jf-up{bottom:calc(20px + env(safe-area-inset-bottom))}
       srcs.length > 0 && JS("div", { className: "wp-sv", children: [
         JS("button", { className: "wp-svb", "aria-label": "Servers", "aria-expanded": srvOpen ? "true" : "false", title: "Select server", onClick: () => setSrvOpen(o => !o), children: [svIcon, J("span", { children: "Servers" }), caret] }),
         J("p", { className: "wp-svhint", children: ["Having issues? ", J("strong", { children: "Switch server" }), " — your pick becomes your default"] }),
-        srvOpen && J("div", { className: "wp-svl", children: srcs.map((server, n) => J("button", { className: n === cur ? "on" : "", onClick: () => { setSrvIdx(n); try { localStorage.setItem("jf_srv_name", srcs[n].name); } catch (e) {} setSrvOpen(false); }, children: server.name }, n)) })
+        srvOpen && J("div", { className: "wp-svl", children: srcs.map((server, n) => J("button", { className: n === cur ? "on" : "", onClick: () => { const nm = srcs[n].name; setServerOrder([nm, ...getServerOrder().filter(x => x !== nm)]); setSrvIdx(0); setSrvOpen(false); }, children: server.name }, n)) })
       ] }),
       mediaType === "tv" && JS("div", { className: "wp-ep", children: [
         JS("div", { className: "wp-epnav", children: [
@@ -9119,6 +9268,7 @@ body.ui-hide #jf-up{bottom:calc(20px + env(safe-area-inset-bottom))}
     else if (seg[0] === "person" && seg[1]) page = /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Person, { id: seg[1] });
     else if (seg[0] === "title" && seg[1] && seg[2]) page = /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Details, { type: seg[1], id: seg[2] });
     else if (seg[0] === "watch" && seg[1] && seg[2]) page = /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(WatchPlayer, { type: seg[1], id: seg[2], season: query.get("season") || "1", episode: query.get("episode") || "1" });
+    else if (seg[0] === "settings") page = bfh(SettingsPage);
     else page = /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Missing, {});
     return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(import_jsx_runtime6.Fragment, { children: [
       !seg.length || seg[0] !== "watch" ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Navbar, { path }) : null,
@@ -9130,14 +9280,16 @@ body.ui-hide #jf-up{bottom:calc(20px + env(safe-area-inset-bottom))}
         " file, then restart the dev server."
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Boundary, { children: page }, path + query.toString()),
-      seg[0] !== "watch" && /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("footer", { className: "footer", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("strong", { children: [
-          "Blue",
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: "Flix" })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { children: "BlueFlix does not host, store, or distribute any media files. All content is sourced from third-party providers." }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(SocialLinks, { className: "footer-social" })
-      ] }),
+      seg[0] !== "watch" && bfh("footer", { className: "footer cz-footer" },
+        bfh("div", { className: "cz-top" },
+          bfh("div", { className: "cz-brand" },
+            bfh("strong", null, "Blue", bfh("span", null, "Flix")),
+            bfh("p", null, "BlueFlix does not host, store, or distribute any media files. All content is sourced from third-party providers.")),
+          bfh("nav", { className: "cz-links", "aria-label": "Footer" }, [["/", "Home"], ["/movies", "Movies"], ["/tv", "TV Series"], ["/anime", "Anime"], ["/genre", "Genre"], ["/list", "My List"], ["/settings", "Settings"]].map(([p, l]) => bfh("a", { href: "#" + p, key: p }, l)))),
+        bfh("div", { className: "cz-bot" },
+          bfh("span", null, "\u00A9 2026 BlueFlix \u00B7 Made for movie nights"),
+          bfh(SocialLinks, { className: "footer-social" }),
+          bfh(AdsToggle, { className: "cz-ads" }))),
       /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(SettingsModal, {}),
       toast && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "toast", role: "status", children: toast })
     ] });
