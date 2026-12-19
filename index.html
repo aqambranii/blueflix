@@ -14,6 +14,10 @@
   gtag('js', new Date());
 </script>
   <meta charset="UTF-8" />
+<script>
+/* SPA fallback: 404.html se aaye /?/anime ko wapas /anime bana deta hai */
+(function(l){if(l.search[1]==='/'){var d=l.search.slice(1).split('&').map(function(s){return s.replace(/~and~/g,'&')}).join('?');window.history.replaceState(null,null,l.pathname.slice(0,-1)+d+l.hash)}}(window.location));
+</script>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#0b0b0d" />
     <title>BlueFlix - Watch Free Movies, Hindi Movies, Anime &amp; TV Shows Online in HD</title>
