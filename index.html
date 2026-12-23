@@ -7888,14 +7888,16 @@ body:has(.wpf) #jf-up{display:none!important}
   function getServerOrder() {
     let o = load("bf_server_order", null);
     if (!Array.isArray(o)) {
+      // PVR Play is the first-run default; ignore any old Vidbolt preference.
       o = ALL_SERVERS.slice();
-      try {
-        const legacy = localStorage.getItem("jf_srv_name");
-        if (legacy && o.indexOf(legacy) > 0) { o.splice(o.indexOf(legacy), 1); o.unshift(legacy); }
-      } catch (e) {}
     }
     o = o.filter((n) => ALL_SERVERS.indexOf(n) >= 0);
     ALL_SERVERS.forEach((n) => { if (o.indexOf(n) < 0) o.push(n); });
+    // Migrate an old saved Vidbolt default to PVR Play once.
+    if (o[0] === "Vidbolt") {
+      o = ["PVR Play", ...o.filter((n) => n !== "PVR Play")];
+      save("bf_server_order", o);
+    }
     return o;
   }
   var setServerOrder = (o) => save("bf_server_order", o);
