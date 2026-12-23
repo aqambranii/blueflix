@@ -7885,22 +7885,12 @@ body:has(.wpf) #jf-up{display:none!important}
   })();
 
   var ALL_SERVERS = ["PVR Play", "Cinezo", "Vidbolt", "Vidrift", "Vidstuck", "Vidfast"];
+  // PVR Play is the default on every visit; a manual switch lasts only until reload.
+  var serverOrder = ALL_SERVERS.slice();
   function getServerOrder() {
-    let o = load("bf_server_order", null);
-    if (!Array.isArray(o)) {
-      // PVR Play is the first-run default; ignore any old Vidbolt preference.
-      o = ALL_SERVERS.slice();
-    }
-    o = o.filter((n) => ALL_SERVERS.indexOf(n) >= 0);
-    ALL_SERVERS.forEach((n) => { if (o.indexOf(n) < 0) o.push(n); });
-    // Migrate an old saved Vidbolt default to PVR Play once.
-    if (o[0] === "Vidbolt") {
-      o = ["PVR Play", ...o.filter((n) => n !== "PVR Play")];
-      save("bf_server_order", o);
-    }
-    return o;
+    return serverOrder.slice();
   }
-  var setServerOrder = (o) => save("bf_server_order", o);
+  var setServerOrder = (o) => { serverOrder = o.slice(); };
   var adsOn = () => window.__bfAdsOn !== false;
   var setAds = (on) => {
     window.__bfAdsOn = !!on;
