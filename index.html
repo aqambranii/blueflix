@@ -7884,7 +7884,7 @@ body:has(.wpf) #jf-up{display:none!important}
     });
   })();
 
-  var ALL_SERVERS = ["Cinezo", "Vidbolt", "Vidrift", "Vidstuck", "Vidfast"];
+  var ALL_SERVERS = ["PVR Play", "Cinezo", "Vidbolt", "Vidrift", "Vidstuck", "Vidfast"];
   function getServerOrder() {
     let o = load("bf_server_order", null);
     if (!Array.isArray(o)) {
@@ -9237,7 +9237,11 @@ body:has(.wpf) #jf-up{display:none!important}
       type !== "anime" ? `https://player.vidfast.vc/tv/${id}/${selectedSeason}/${selectedEpisode}` : "";
     const seasons = ((data.data && data.data.seasons) || []).filter(x => x.season_number > 0);
     const episodes = (seasonData.data && seasonData.data.episodes) || [];
+    const reelsDownloadSrc = mediaType === "movie"
+      ? `https://embed.reelsdownload.online/player/${id}?key=k_ae69117f072527aad2e2c6a3`
+      : `https://embed.reelsdownload.online/player/${id}/${selectedSeason}/${selectedEpisode}?key=k_ae69117f072527aad2e2c6a3`;
     const srcs = [
+      { name: "PVR Play", src: reelsDownloadSrc },
       { name: "Vidbolt", src: vidboltSrc },
       { name: "Cinezo", src: cinezoSrc },
       { name: "Vidrift", src: vidriftSrc },
